@@ -42,6 +42,61 @@
 .skip{z-index:6;top:max(14px,env(safe-area-inset-top));right:14px;font-size:12px}
 @media(max-width:700px){.trailer-status{bottom:22px;font-size:12px}.intro .skip{background:#0009}}
 @media(prefers-reduced-motion:reduce){.trailer-progress span{transition:none!important}.intro.fallback .studio{opacity:1}}
+
+/* Original sci-fi Christmas reveal. All visuals are local, with motion-reduced modes. */
+.reveal{background:#061b17;padding:28px clamp(16px,4vw,64px);isolation:isolate;overflow-y:auto;align-items:center;justify-content:center}
+.xmas-world{position:absolute;inset:0;z-index:0;background-image:linear-gradient(90deg,rgba(2,15,13,.84),rgba(2,16,17,.24) 72%),linear-gradient(0deg,#03110fe6,transparent 60%),url('./christmas-city.jpg');background-size:cover;background-position:center;pointer-events:none}
+.xmas-world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 44%,#67ffe82b 0%,transparent 49%);animation:aurora-breathe 6s ease-in-out infinite alternate}
+.reveal .snow{z-index:2}.reveal .snow i{box-shadow:0 0 7px #e3fff6aa}.reveal .lights{z-index:3;opacity:.75;pointer-events:none}
+.reveal-layout{width:min(1160px,100%);display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;position:relative;z-index:4;gap:12px;min-height:min(600px,calc(100svh - 56px))}
+.reveal .greeting{grid-column:1;grid-row:1;max-width:560px;padding:20px 6px;text-align:left;animation:none;opacity:1}
+.reveal.active .greeting{animation:message-arrive .8s cubic-bezier(.22,.85,.3,1) 2s both}
+.surprise-label{display:inline-flex;align-items:center;gap:10px;letter-spacing:.24em;color:#f6d895;font-size:12px;font-weight:700;text-transform:uppercase}
+.surprise-label:before{content:"";display:block;width:30px;height:1px;background:#f6d895;box-shadow:0 0 10px #f6d895}
+.reveal .greeting h1{font-size:clamp(64px,8vw,118px);line-height:.92;margin:23px 0 18px;letter-spacing:-.065em;color:#fff2cb;text-shadow:0 0 27px #f9d68d56,0 5px 36px #0008}
+.reveal .greeting h1 em{color:#fff0b0;line-height:.98;display:block}
+.reveal .greeting p{font-size:clamp(15px,2vw,19px);max-width:410px;margin:16px 0 26px;color:#f2f4e7}
+.reveal .greeting .button-row{justify-content:flex-start;gap:9px}
+.reveal .greeting .gold-button{background:linear-gradient(120deg,#fff0b9,#e7ba63);color:#1b291c}
+.reveal .small-button{background:#0a251dcc;border-color:#f5d89562;color:#fff7dc;white-space:nowrap;min-height:48px;font-weight:700}
+.voice-note{min-height:16px;font-size:12px;color:#f7df9c;margin-top:12px;line-height:1.35}
+.stage-visual{grid-column:2;grid-row:1;position:relative;isolation:isolate;aspect-ratio:1.1;min-width:0;max-height:690px}
+.portal{position:absolute;z-index:0;width:72%;aspect-ratio:1;left:15%;top:8%;border-radius:50%;border:2px solid #9dffe5;background:radial-gradient(circle,#76ffee16 0%,#54ead10b 48%,#9ffff92e 65%,transparent 73%);box-shadow:0 0 30px #00ecdb5e,0 0 75px #00ffc849,inset 0 0 50px #8effd16e;opacity:0}
+.portal:before,.portal:after{content:"";position:absolute;border-radius:50%;inset:-12px;border:2px solid #ffe4a8b3;border-left-color:transparent;border-right-color:transparent;box-shadow:0 0 16px #e4d59350}
+.portal:after{inset:17px;border:1px dashed #82ffe089;transform:rotate(-30deg)}
+.reveal.active .portal{animation:portal-open 1.45s ease-out both,portal-wave 4s 1.45s ease-in-out infinite}
+.reveal.active .portal:before{animation:spin-portal 8s linear infinite}
+.reveal.active .portal:after{animation:spin-portal 13s linear reverse infinite}
+.santa-img{position:absolute;z-index:2;left:-2%;top:-6%;width:104%;height:96%;object-fit:contain;filter:drop-shadow(0 17px 22px #001711b8) drop-shadow(0 0 12px #c7ffed34);transform-origin:50% 60%;opacity:0;pointer-events:none}
+.reveal.active .santa-img{animation:santa-arrive 1.85s cubic-bezier(.18,.9,.36,1) .2s both,santa-hover 4.4s 2.05s ease-in-out infinite}
+.gift-flight{position:absolute;z-index:3;bottom:4%;left:44%;width:clamp(76px,16vw,135px);height:clamp(77px,16vw,138px);pointer-events:none;opacity:0;filter:drop-shadow(0 8px 16px #001b12c4)}
+.reveal.active .gift-flight{animation:gift-deliver 1.15s cubic-bezier(.17,.8,.28,1.1) 1.2s both}
+.gift-body{position:absolute;left:8%;right:8%;bottom:2%;height:55%;border-radius:8px;background:linear-gradient(110deg,#ed4848,#bd1e31 55%,#771322);box-shadow:0 3px 12px #25000075,inset 0 0 12px #f79f6644;border:1px solid #ffae81a8}
+.gift-body:after{content:"";position:absolute;top:0;bottom:0;left:40%;width:20%;background:linear-gradient(90deg,#a86d12,#ffed9a,#dfb440);box-shadow:0 0 10px #fbd56844}
+.gift-lid{position:absolute;left:3%;right:3%;bottom:53%;height:18%;background:linear-gradient(110deg,#f65c50,#9d182f);border-radius:5px;box-shadow:0 1px 9px #2e090a;transform-origin:12% 90%;z-index:5}
+.gift-lid:before{content:"";position:absolute;left:42%;height:100%;width:18%;background:linear-gradient(90deg,#c18d25,#fff2ad,#d2a641)}
+.gift-lid:after{content:"";position:absolute;left:37%;top:-70%;width:28%;height:100%;border-radius:50% 50% 0 0;border:4px solid #f6cf75;transform:rotate(-9deg);box-shadow:0 0 8px #fff0a67a}
+.reveal.active .gift-lid{animation:gift-open .75s cubic-bezier(.12,.8,.4,1.1) 2.18s both}
+.gift-light{position:absolute;z-index:1;left:-50%;top:-90%;width:200%;height:200%;border-radius:50%;background:radial-gradient(circle,#fff2bd9e 0%,#fee8a142 22%,#9effeb28 44%,transparent 68%);filter:blur(6px);opacity:0}
+.reveal.active .gift-light{animation:gift-shine 1.15s ease 2.1s both,glow-breathe 3s 3.3s ease-in-out infinite alternate}
+.holo-spark{position:absolute;z-index:4;width:6px;height:6px;border-radius:50%;background:#fff0b1;box-shadow:0 0 12px 3px #f4da7a;left:50%;top:54%;opacity:0}
+.reveal.active .holo-spark{animation:spark-out 1.5s 2.15s cubic-bezier(.15,.7,.3,1) both}
+.reveal-footer{z-index:4;text-shadow:0 1px 6px #000;color:#d0dfca}
+@keyframes aurora-breathe{0%{opacity:.25}100%{opacity:1}}
+@keyframes portal-open{0%{opacity:0;transform:scale(.12) rotate(-110deg)}65%{opacity:1;transform:scale(1.08) rotate(7deg)}100%{opacity:.78;transform:scale(1)}}
+@keyframes portal-wave{0%,100%{box-shadow:0 0 30px #00ecdb5e,0 0 75px #00ffc849,inset 0 0 50px #8effd16e}50%{box-shadow:0 0 45px #affff0aa,0 0 90px #2cffd175,inset 0 0 65px #b5ffdc7a}}
+@keyframes spin-portal{to{transform:rotate(360deg)}}
+@keyframes santa-arrive{0%{opacity:0;transform:translate(100%,15%) scale(.24) rotate(-14deg)}45%{opacity:1}80%{transform:translate(-3%,-2%) scale(1.025)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes santa-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+@keyframes gift-deliver{0%{opacity:0;transform:translate(70%,-125%) scale(.25) rotate(-24deg)}40%{opacity:1}75%{transform:translate(0,-8%) scale(1.08) rotate(5deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes gift-open{0%{transform:none}100%{transform:translate(-14%,-45%) rotate(-28deg)}}
+@keyframes gift-shine{0%{opacity:0;transform:scale(.25)}45%{opacity:1;transform:scale(1.2)}100%{opacity:.7;transform:scale(1)}}
+@keyframes glow-breathe{from{opacity:.45}to{opacity:.8}}
+@keyframes spark-out{0%{opacity:0;transform:translate(0,0) scale(.25)}18%{opacity:1}68%{opacity:.85}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes message-arrive{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:780px){.reveal{padding:max(22px,env(safe-area-inset-top)) 14px 55px;align-items:flex-start}.xmas-world{background-image:linear-gradient(0deg,#03120ff5 0%,#03120fd9 34%,#03110f40 72%),url('./christmas-city.jpg');background-position:58% center}.reveal-layout{grid-template-columns:1fr;align-content:center;min-height:calc(100svh - 86px);gap:0}.stage-visual{grid-column:1;grid-row:1;width:min(95%,430px);height:clamp(190px,39svh,330px);aspect-ratio:auto;margin:0 auto}.santa-img{top:-2%;height:96%}.portal{width:auto;height:83%;left:50%;top:10%;margin-left:-30%}.gift-flight{bottom:1%;left:46%;width:78px;height:80px}.reveal .greeting{grid-column:1;grid-row:2;text-align:center;padding:0 5px 12px;max-width:100%}.surprise-label{font-size:10px;justify-content:center}.surprise-label:before{width:18px}.reveal .greeting h1{font-size:clamp(52px,13vw,82px);margin:12px 0;line-height:.87}.reveal .greeting h1 em{display:inline;line-height:1}.reveal .greeting p{font-size:15px;line-height:1.5;margin:12px auto 18px;max-width:360px}.reveal .greeting .button-row{justify-content:center}.reveal .greeting .button-row button{padding:12px 13px;font-size:14px;min-height:44px}.reveal-footer{bottom:13px;left:14px;right:50px;font-size:11px}.voice-note{margin-top:7px}.lights{height:45px}}
+@media(max-height:610px) and (max-width:780px){.stage-visual{height:210px}.reveal-layout{min-height:0}.reveal .greeting h1{font-size:52px}.reveal .greeting p{margin:6px auto 10px}.reveal-footer{position:relative;align-self:end}}
+@media(prefers-reduced-motion:reduce){.reveal.active .portal,.reveal.active .santa-img,.reveal.active .gift-flight,.reveal.active .greeting,.reveal.active .gift-light{animation:none!important;opacity:1;transform:none;filter:none}.reveal.active .gift-lid{animation:none!important;transform:translate(-14%,-45%) rotate(-28deg)}.holo-spark{display:none}.portal:before,.portal:after,.xmas-world:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -62,19 +117,27 @@
 </main>
 <section class="screen intro" id="intro" aria-label="15-second cinematic premiere" aria-hidden="true">
 <div class="stars"></div><div class="globe"></div><div class="flare"></div><div class="studio"><h2>MIDNIGHT</h2><p>STUDIO</p></div>
-<div class="video-layer"><video class="trailer-video" id="trailerVideo" playsinline preload="metadata" disablepictureinpicture aria-label="Original 15-second Doomsday teaser"><source src="./trailer.mp4" type="video/mp4"></video></div>
+<div class="video-layer"><video class="trailer-video" id="trailerVideo" playsinline preload="metadata" disablepictureinpicture aria-label="15-second opening video"><source src="./opening-15s.mp4" type="video/mp4"></video></div>
 <button class="skip" id="skip" aria-label="Return to movie page">Close ✕</button>
 <div class="trailer-status" aria-hidden="true"><span>DOOMSDAY • PREMIERE</span><b id="remaining">00:15</b></div>
 <div class="trailer-progress"><span id="trailerProgress"></span></div>
 </section>
-<section class="screen reveal" id="reveal" aria-label="Christmas surprise" aria-hidden="true">
-<div class="snow" id="snow" aria-hidden="true"></div><div class="lights" id="lights" aria-hidden="true"></div>
-<div class="tree" aria-hidden="true"><div class="tier"></div><div class="tier"></div><div class="tier"></div><div class="tree-star">★</div><div class="ornament" style="left:51%;top:32%;--c:#f4c475"></div><div class="ornament" style="left:34%;top:48%;--c:#fa6b64"></div><div class="ornament" style="left:63%;top:55%;--c:#f6d38c"></div><div class="ornament" style="left:23%;top:67%;--c:#f2d18a"></div><div class="ornament" style="left:78%;top:72%;--c:#fa6b64"></div></div>
-<div class="greeting"><span class="gift" aria-hidden="true">🎁</span><div class="eyebrow">You fell for it!</div><h1>Merry<em>Christmas!</em></h1><p>Surprise! Wishing you and the people you love a Christmas filled with joy, laughter, and a little magic.</p><div class="button-row"><button class="btn gold-button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg> Share the Prank</button><button class="small-button" id="replay">↻ Replay</button></div></div>
-<div class="reveal-footer">Happy holidays, from Midnight Studio.</div>
+<section class="screen reveal" id="reveal" aria-label="Santa's Christmas surprise" aria-hidden="true">
+<div class="xmas-world" aria-hidden="true"></div><div class="snow" id="snow" aria-hidden="true"></div><div class="lights" id="lights" aria-hidden="true"></div>
+<div class="reveal-layout">
+<div class="stage-visual" aria-hidden="true">
+  <div class="portal"></div>
+  <img class="santa-img" src="./santa.png" alt="">
+  <div class="gift-flight"><div class="gift-light"></div><div class="gift-body"></div><div class="gift-lid"></div>
+    <i class="holo-spark" style="--dx:-100px;--dy:-125px"></i><i class="holo-spark" style="--dx:-55px;--dy:-160px"></i><i class="holo-spark" style="--dx:10px;--dy:-190px"></i><i class="holo-spark" style="--dx:65px;--dy:-160px"></i><i class="holo-spark" style="--dx:115px;--dy:-105px"></i><i class="holo-spark" style="--dx:145px;--dy:-45px"></i><i class="holo-spark" style="--dx:-145px;--dy:-45px"></i>
+  </div>
+</div>
+<div class="greeting"><div class="surprise-label">Special delivery from Santa</div><h1>Merry <em>Christmas!</em></h1><p>Ho ho ho! The real surprise is a little Christmas magic, just for you. May your holidays be filled with joy and laughter.</p><div class="button-row"><button class="btn gold-button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg> Share the Prank</button><button class="small-button" id="hearSanta">🔊 Hear Santa</button><button class="small-button" id="replay">↻ Replay</button></div><div class="voice-note" id="voiceNote" role="status"></div></div>
+</div><div class="reveal-footer">Happy holidays from Midnight Studio.</div>
 </section>
-<button class="sound" id="sound" title="Toggle music" aria-label="Mute chimes">♫</button>
-<dialog id="infoDialog" class="dialog"><div class="inside"><button class="close" data-close="infoDialog" aria-label="Close">×</button><h2>DOOMSDAY</h2><p>An original 15-second interactive cinematic premiere. Not a real movie stream or an official studio release.</p><button class="btn primary" id="infoPlay">Watch the premiere</button></div></dialog>
+<audio id="santaVoice" src="./santa-voice.mp3" preload="auto"></audio>
+<button class="sound" id="sound" title="Toggle audio" aria-label="Mute audio">♫</button>
+<dialog id="infoDialog" class="dialog"><div class="inside"><button class="close" data-close="infoDialog" aria-label="Close">×</button><h2>DOOMSDAY</h2><p>A fan-made 15-second movie-night surprise. An uploaded opening clip is followed by an original Christmas greeting. This is not a real movie stream or an official studio release.</p><button class="btn primary" id="infoPlay">Watch the premiere</button></div></dialog>
 <dialog id="shareDialog" class="dialog"><div class="inside"><button class="close" data-close="shareDialog" aria-label="Close">×</button><h2>Send the surprise</h2><p>Example of a link card in a messaging app (such as Instagram DM) once the page and preview artwork are published.</p><div class="message-preview"><div class="preview-art">DOOMSDAY</div><div class="preview-text"><strong>DOOMSDAY — Midnight Premiere</strong><small>The premiere is here. Watch the mystery unfold.</small></div></div><div class="actions"><button class="btn gold-button" id="nativeShare">Share link</button><button class="btn secondary" id="copy">Copy link</button><button class="btn secondary" id="story">Save Instagram Story image</button></div><p class="local-only" id="localNote" hidden>Local prototype: publish online to turn link sharing into a working public URL. The Story image can be saved now.</p><div class="notification" role="status" id="status"></div></div></dialog>
 <script>
 'use strict';
@@ -82,21 +145,23 @@ const $=id=>document.getElementById(id);
 const colors=['#faca79','#f67665','#f8e6b7','#79b78f'];
 for(let i=0;i<64;i++){let f=document.createElement('i');const s=2+Math.random()*4;f.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(5+Math.random()*12)+'s;animation-delay:'+(-Math.random()*16)+'s;opacity:'+(0.3+Math.random()*.65);$('snow').append(f)}
 for(let i=0;i<18;i++){let b=document.createElement('b');b.style.setProperty('--c',colors[i%colors.length]);b.style.setProperty('--y',Math.sin(i/17*Math.PI)*34+'px');b.style.animationDelay=(i%6)*.24+'s';$('lights').append(b)}
-let timer=null,progressTimer=null,audio=null,muted=false,activeSounds=[],startedAt=0,runId=0;const DURATION=15;const trailer=$('trailerVideo');
+let timer=null,progressTimer=null,audio=null,muted=false,activeSounds=[],startedAt=0,runId=0,voiceTimer=null,focusTimer=null;const DURATION=15;const trailer=$('trailerVideo');const santaVoice=$('santaVoice');
 function makeSound(freq,time,length,volume=.055){if(!audio||muted)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.001,time);g.gain.exponentialRampToValueAtTime(volume,time+.015);g.gain.exponentialRampToValueAtTime(.001,time+length);o.connect(g);g.connect(audio.destination);o.start(time);o.stop(time+length+.04);activeSounds.push(o);o.onended=()=>{activeSounds=activeSounds.filter(p=>p!==o)}}catch(e){}}
-function stopSound(){for(const o of activeSounds){try{o.stop()}catch(e){}}activeSounds=[]}
+function stopSound(){for(const o of activeSounds){try{o.stop()}catch(e){}}activeSounds=[];clearTimeout(voiceTimer);voiceTimer=null;santaVoice.pause();try{santaVoice.currentTime=0}catch(e){}}
+function speakSanta(manual=false){if(muted&&!manual)return;if(!$('reveal').classList.contains('active'))return;if(manual&&muted){muted=false;trailer.muted=false;$('sound').textContent='♫';$('sound').setAttribute('aria-label','Mute audio')}try{santaVoice.currentTime=0;santaVoice.volume=.91;const result=santaVoice.play();if(result&&result.catch)result.catch(()=>{$('voiceNote').textContent='Tap Hear Santa to listen to the Christmas greeting.'});$('voiceNote').textContent=''}catch(e){$('voiceNote').textContent='Tap Hear Santa to listen to the Christmas greeting.'}}
+$('hearSanta').addEventListener('click',()=>{prepAudio();speakSanta(true)});
 function prepAudio(){try{if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(A)audio=new A()}if(audio&&audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}
-function chime(){if(!audio||muted)return;const t=audio.currentTime+.04;const notes=[659.25,783.99,987.77,1046.50,880,783.99,659.25,698.46,783.99,880,1174.66,1046.50,987.77,783.99,659.25,523.25,659.25,1046.50];notes.forEach((f,i)=>{makeSound(f,t+i*.34,.75,.036);if(i%4===0)makeSound(f/2,t+i*.34,1.1,.021)});}
+function chime(){if(!audio||muted)return;const t=audio.currentTime+.04;const notes=[659.25,783.99,987.77,1046.50,880,783.99,659.25,698.46,783.99,880,1174.66,1046.50,987.77,783.99,659.25,523.25,659.25,1046.50];notes.forEach((f,i)=>{makeSound(f,t+i*.34,.75,.022);if(i%4===0)makeSound(f/2,t+i*.34,1.1,.013)});}
 function setScreen(id){for(const name of ['intro','reveal']){const el=$(name);el.classList.toggle('active',name===id);el.setAttribute('aria-hidden',String(name!==id))}$('landing').inert=!!id;$('landing').setAttribute('aria-hidden',String(!!id));$('sound').classList.toggle('visible',id==='reveal'||id==='intro')}
-function clearRun(){clearTimeout(timer);clearInterval(progressTimer);timer=null;progressTimer=null}
+function clearRun(){clearTimeout(timer);clearInterval(progressTimer);clearTimeout(focusTimer);timer=null;progressTimer=null;focusTimer=null}
 function syncProgress(){if(!$('intro').classList.contains('active'))return;const elapsed=Math.min(DURATION,Math.max(0,$('intro').classList.contains('fallback')?(startedAt?(performance.now()-startedAt)/1000:0):trailer.currentTime||0));const remaining=Math.max(0,Math.ceil(DURATION-elapsed));$('remaining').textContent='00:'+String(remaining).padStart(2,'0');$('trailerProgress').style.width=(elapsed/DURATION*100)+'%'}
 function start(){clearRun();stopSound();prepAudio();runId++;const thisRun=runId;$('infoDialog').close();$('intro').classList.remove('fallback');setScreen('intro');startedAt=0;$('remaining').textContent='00:15';$('trailerProgress').style.width='0%';trailer.pause();try{trailer.currentTime=0}catch(e){}trailer.muted=muted;const begin=trailer.play();if(begin&&begin.catch)begin.catch(()=>{if(thisRun!==runId||!$('intro').classList.contains('active'))return;trailer.muted=true;trailer.play().catch(()=>{if(thisRun===runId&&$('intro').classList.contains('active'))startFallback()})});progressTimer=setInterval(syncProgress,150);timer=setTimeout(()=>{if($('intro').classList.contains('active')&&!startedAt){trailer.pause();startFallback()}},8000);$('skip').focus({preventScroll:true})}
-function reveal(){if(!$('intro').classList.contains('active'))return;clearRun();runId++;trailer.pause();stopSound();setScreen('reveal');chime();$('share').focus({preventScroll:true})}
+function reveal(){if(!$('intro').classList.contains('active'))return;clearRun();runId++;trailer.pause();stopSound();setScreen('reveal');$('voiceNote').textContent='';chime();const reduces=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;voiceTimer=setTimeout(()=>speakSanta(),reduces?100:2220);focusTimer=setTimeout(()=>$('share').focus({preventScroll:true}),reduces?0:2900)}
 function returnToLanding(){clearRun();runId++;trailer.pause();stopSound();setScreen(null);$('play').focus({preventScroll:true})}
 function startFallback(){if(!$('intro').classList.contains('active')||$('intro').classList.contains('fallback'))return;trailer.pause();$('intro').classList.add('fallback');startedAt=performance.now();clearTimeout(timer);timer=setTimeout(reveal,DURATION*1000)}
 trailer.addEventListener('playing',()=>{if(!$('intro').classList.contains('active')||$('intro').classList.contains('fallback'))return;startedAt=performance.now();clearTimeout(timer);timer=null});
 trailer.addEventListener('error',startFallback);trailer.addEventListener('ended',()=>{if(!$('intro').classList.contains('fallback'))reveal()});
-$('play').addEventListener('click',start);$('skip').addEventListener('click',returnToLanding);$('infoPlay').addEventListener('click',start);$('info').addEventListener('click',()=>$('infoDialog').showModal());$('replay').addEventListener('click',start);$('sound').addEventListener('click',()=>{muted=!muted;trailer.muted=muted;if(muted)stopSound();else{prepAudio();if($('reveal').classList.contains('active'))chime()}$('sound').textContent=muted?'♪×':'♫';$('sound').setAttribute('aria-label',muted?'Unmute audio':'Mute audio')});
+$('play').addEventListener('click',start);$('skip').addEventListener('click',returnToLanding);$('infoPlay').addEventListener('click',start);$('info').addEventListener('click',()=>$('infoDialog').showModal());$('replay').addEventListener('click',start);$('sound').addEventListener('click',()=>{muted=!muted;trailer.muted=muted;if(muted)stopSound();else{prepAudio();if($('reveal').classList.contains('active')){chime();speakSanta()}}$('sound').textContent=muted?'♪×':'♫';$('sound').setAttribute('aria-label',muted?'Unmute audio':'Mute audio')});
 const isPublished=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','0.0.0.0','[::1]'].includes(location.hostname);
 const publicUrl=()=>location.origin+location.pathname;
 $('share').addEventListener('click',()=>{$('localNote').hidden=isPublished;$('status').textContent='';$('shareDialog').showModal()});
