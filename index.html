@@ -11,14 +11,14 @@
 <meta property="og:description" content="The premiere is here. Watch the mystery unfold.">
 <meta property="og:type" content="website">
 <!-- Set the actual deployed origin here before publishing if it differs. -->
-<meta property="og:url" content="https://doomsday-premiere-2026.pages.dev/">
-<meta property="og:image" content="https://doomsday-premiere-2026.pages.dev/doomsday-link-preview.jpg">
+<meta property="og:url" content="https://doomwatch.pages.dev/">
+<meta property="og:image" content="https://doomwatch.pages.dev/doomsday-link-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DOOMSDAY — Midnight Premiere">
 <meta name="twitter:description" content="The premiere is here. Watch the mystery unfold.">
-<meta name="twitter:image" content="https://doomsday-premiere-2026.pages.dev/doomsday-link-preview.jpg">
+<meta name="twitter:image" content="https://doomwatch.pages.dev/doomsday-link-preview.jpg">
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#14161e;--text:#f6f4ef;--muted:#b7b8bd;--red:#ef4048;--gold:#f5d48e;--edge:#ffffff22;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}body.theater{overflow:hidden}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button[aria-disabled=true]{cursor:not-allowed}button,svg{vertical-align:middle}button{border:0}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}[hidden]{display:none!important}.fill-icon{fill:currentColor;stroke:none}
@@ -33,6 +33,17 @@
 @media(max-width:760px){.topnav{padding:20px 21px;gap:13px}.home-nav{display:none}.brand{font-size:14px;gap:9px}.brand-mark{width:30px;height:30px}.topnav .right{font-size:10px;letter-spacing:.1em}.hero-bg{background-position:64% 30%}.home:after{background:linear-gradient(0deg,#090b10 2%,#090b10de 32%,#090b1033 75%,#090b1033),linear-gradient(90deg,#090b104d,transparent)}.hero{justify-content:flex-end;min-height:max(680px,100svh);padding:130px 22px 83px}.movie-title{font-size:clamp(46px,13.1vw,104px);letter-spacing:0;margin:18px 0}.movie-title .pre{font-size:13px;letter-spacing:.38em;margin-bottom:12px}.movie-meta{gap:10px;font-size:13px;margin-bottom:15px}.movie-description{font-size:15px;margin-bottom:22px;line-height:1.6}.premiere-label{font-size:11px}.primary,.secondary{min-height:48px;padding:12px 17px}.hero-cta{gap:9px}.availability{margin-top:13px;font-size:12px}.home-footer{left:22px;right:22px;bottom:14px;font-size:10px;gap:7px}.home-footer .line{display:none}.player-top{padding:calc(13px + var(--safe-top)) 15px 45px}.player-brand{display:none}.player-title{font-size:14px}.icon-btn{width:40px;height:40px}.center-transport{gap:24px}.transport-locked{width:52px;height:52px}.transport-locked svg{width:34px;height:34px}.transport-locked span{font-size:12px}.transport-play{width:65px;height:65px}.transport-play svg{width:31px;height:31px}.brightness-rail{left:9px;top:50%;padding:10px 6px;gap:7px;border-radius:18px}.brightness-rail svg{width:18px;height:18px}.vertical-track{height:50px;width:4px}.vertical-track:after{width:10px;height:10px}.player-bottom{padding:52px 13px calc(15px + var(--safe-bottom))}.clock{font-size:11px}.progress-row{gap:7px}.toolbar{gap:3px}.toolbar .right-tools{gap:3px}.plain-tool{font-size:12px;padding:5px;gap:4px;min-height:38px}.plain-tool svg{width:20px;height:20px}.plain-tool .label{display:none}.playback-title{font-size:12px}.playback-title span{display:none}.greeting-screen{padding:48px 15px 25px;align-items:center}.greeting-layout{grid-template-columns:1fr;gap:0}.santa-figure{grid-row:1;max-height:35svh;width:100%}.greeting-copy{text-align:center}.greeting-copy h1{font-size:clamp(53px,15vw,97px);margin:12px 0 15px}.greeting-copy h1 i{display:block}.greeting-copy p{font-size:15px;margin:0 auto 20px}.greeting-buttons{justify-content:center}.gbtn{font-size:13px;padding:10px 13px}.greeting-bg{background:linear-gradient(0deg,#06170ff2 5%,#06170f66 55%,#06170f40),url('./christmas-city.jpg') center/cover no-repeat}.greeting-label{font-size:11px}}
 @media(max-height:480px) and (orientation:landscape){.player-top{padding-top:10px;padding-bottom:20px}.player-bottom{padding-top:20px;padding-bottom:8px}.center-transport{gap:25px}.transport-play{width:57px;height:57px}.transport-locked{width:45px;height:45px}.brightness-rail{display:none}.greeting-screen{padding:15px}.greeting-layout{grid-template-columns:1fr 1fr}.santa-figure{grid-row:auto;max-height:68svh}.greeting-copy h1{font-size:57px}.greeting-copy p{font-size:14px}.gbtn{min-height:38px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition:none!important}.snow{display:none}}
+/* Optional creator support, only inside the Christmas reveal. */
+.greeting-screen{align-items:safe center}
+.coffee-surprise{max-width:475px;padding:17px 18px 15px;margin-top:8px;border-radius:16px;border:1px solid #f5d48e48;background:linear-gradient(145deg,#122b22ed,#091a16ed);box-shadow:0 8px 28px #00170e40}
+.coffee-surprise .coffee-message{font-size:14px;line-height:1.5;color:#f7e9c8;margin:0 0 12px}
+.coffee-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;max-width:100%;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#ffde76,#ffbd55);color:#2b2112;font-size:14px;font-weight:800;line-height:1.25;text-decoration:none;box-shadow:0 5px 20px #ffd36e25;transition:transform .15s ease,filter .15s ease}
+.coffee-link:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.coffee-link:active{transform:translateY(0)}
+.coffee-link svg{width:21px;height:21px;flex-shrink:0}
+.coffee-surprise .coffee-note{font-size:12px;color:#c2cfc2;line-height:1.5;margin:9px 0 0}
+@media(max-width:760px){.greeting-screen{align-items:safe center}.coffee-surprise{margin:6px auto 0;padding:12px 14px}.coffee-surprise .coffee-message{font-size:13px;margin-bottom:9px}.coffee-link{font-size:13px;min-height:43px}.santa-figure{max-height:28svh}.greeting-copy h1{font-size:clamp(51px,12vw,83px)}}
+@media(max-height:480px) and (orientation:landscape){.greeting-screen{align-items:flex-start;padding-top:48px}.coffee-surprise{padding:10px}.coffee-link{min-height:38px;padding:9px 12px}}
 </style>
 <script>(function(s){s.dataset.zone='12541751',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
@@ -48,13 +59,13 @@
     <div class="hero-content">
       <div class="premiere-label">Featured premiere</div>
       <h1 class="movie-title"><span class="pre">THE LAST NIGHT</span>DOOMSDAY</h1>
-      <div class="movie-meta"><span class="meta-date">2026</span><span class="tag">U/A 13+</span><span>2h 39m</span><span>Action · Thriller</span><span class="tag">HD</span></div>
+      <div class="movie-meta"><span class="meta-date">2026</span><span class="tag">U/A 13+</span><span>2h 39m (fictional)</span><span>Short cinematic parody</span><span class="tag">HD</span></div>
       <p class="movie-description">The sky goes dark. The world holds its breath. An ordinary night turns into an extraordinary moment that changes everything.</p>
       <div class="hero-cta">
         <button class="primary" id="playMovie"><svg class="fill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 21 12 7 20.5z"/></svg>Play Movie</button>
         <button class="secondary" id="moreInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg> More info</button>
       </div>
-      <div class="availability">No signup required.</div>
+      <div class="availability">Short fictional premiere · No signup required.</div>
     </div>
   </section>
   <footer class="home-footer"><span>Independent, fictional movie-night experience.</span><span class="line"></span><span>Midnight Studio</span></footer>
@@ -72,9 +83,9 @@
       <button class="transport-locked" data-locked aria-disabled="true" aria-label="Forward 10 seconds, locked during premiere" title="Forward 10 seconds"><svg viewBox="0 0 40 40"><path d="M32 14A14 14 0 1 0 33.3 25M32 14V5M32 14h-9"/></svg><span>10</span></button>
     </div>
     <div class="player-bottom">
-      <div class="progress-row"><span id="elapsed" class="clock">00:00</span><button class="fake-progress" data-locked aria-disabled="true" aria-label="Playback seeking, locked during premiere"><span class="progress-track"><span id="progressFill" class="progress-fill"></span><span id="progressDot" class="progress-dot"></span></span></button><span class="clock">2:39:00</span></div>
+      <div class="progress-row"><span id="elapsed" class="clock">00:00</span><button class="fake-progress" data-locked aria-disabled="true" aria-label="Playback seeking, locked during premiere"><span class="progress-track"><span id="progressFill" class="progress-fill"></span><span id="progressDot" class="progress-dot"></span></span></button><span class="clock" title="Fictional movie runtime">2:39:00*</span></div>
       <div class="toolbar">
-        <div class="left-tools"><div class="playback-title">DOOMSDAY<span>2h 39m</span></div></div>
+        <div class="left-tools"><div class="playback-title">DOOMSDAY<span>Fictional runtime</span></div></div>
         <div class="right-tools">
           <button class="plain-tool" data-locked aria-disabled="true" aria-label="Playback speed, locked during premiere" title="Playback speed">1× <span class="label">Speed</span></button>
           <button class="plain-tool" data-locked aria-disabled="true" aria-label="Audio, locked during premiere" title="Audio"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg><span class="label">Audio</span></button>
@@ -96,6 +107,14 @@
         <button class="gbtn gold" id="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg> Share</button>
         <button class="gbtn" id="whatsapp">WhatsApp</button><button class="gbtn" id="copyLink">Copy link</button><button class="gbtn" id="replay">↻ Replay</button>
       </div><div class="greeting-status" id="shareStatus" role="status"></div>
+      <aside class="coffee-surprise" aria-label="Optional creator support">
+        <p class="coffee-message">I surprised you with Santa. 🎅<br>Now, would you surprise me with a coffee?</p>
+        <a id="coffeeLink" class="coffee-link" href="https://buymeacoffee.com/anmol_pov" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h2a3 3 0 0 1 0 6h-2M3 21h17M8 3v2m5-2v2"/></svg>
+          Surprise Me With a Coffee
+        </a>
+        <p class="coffee-note">Completely optional. Keep spreading happiness!</p>
+      </aside>
     </div>
     <img class="santa-figure" src="./santa.png" alt="Santa flying a glowing sleigh with Christmas gifts">
   </div>
